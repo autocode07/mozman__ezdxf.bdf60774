@@ -610,18 +610,6 @@ class Polyface(Polyline):
 
         existing_vertices, existing_faces = self.indexed_faces()
         new_faces: List[FaceProxy] = []
-        for face in faces:
-            face_mesh_vertices = self._points_to_dxf_vertices(face, {})
-            # Index of first new vertex
-            index = len(existing_vertices)
-            existing_vertices.extend(face_mesh_vertices)
-            face_record = FaceProxy(new_face_record(), existing_vertices)
-
-            # Set VERTEX indices:
-            face_record.indices = tuple(
-                range(index, index + len(face_mesh_vertices))
-            )
-            new_faces.append(face_record)
         self._rebuild(chain(existing_faces, new_faces))
 
     def _rebuild(self, faces: Iterable['FaceProxy'],
